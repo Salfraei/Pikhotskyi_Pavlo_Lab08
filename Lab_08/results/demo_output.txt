@@ -1,0 +1,18 @@
+$ /opt/pyvenv/bin/python -m student_manager.lab08.main --db data/verification_lab08.sqlite3 --reset
+
+Лабораторна №8 / варіант №15
+Scientific Experiments REST API
+GET /health -> 200 {'status': 'ok', 'lab': '08', 'variant': '15'}
+POST /researchers -> 201 Олена Коваль
+POST /researchers -> 201 Ігор Мельник
+POST /experiments -> 201 id=1
+POST /experiments -> 201 id=2
+POST /experiments -> 201 id=3
+GET /experiments range 20..30 -> 200, count=2
+GET /experiments/statistics -> {'count': 3, 'average': 51.833333333333336, 'minimum': 24.8, 'maximum': 103.5}
+PATCH /experiments/1 -> 200, result=25.1
+POST /experiments/batch-statistics -> 200, count=2
+POST invalid experiment -> 422
+Swagger UI: http://127.0.0.1:8000/docs (after uvicorn launch)
+
+EXIT_CODE=0

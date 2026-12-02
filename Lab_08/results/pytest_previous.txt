@@ -1,0 +1,6 @@
+$ /opt/pyvenv/bin/python -m pytest -q tests/test_database.py tests/test_migrations.py tests/test_lab03.py
+
+....................................................................     [100%]
+68 passed in 0.72s
+
+EXIT_CODE=0

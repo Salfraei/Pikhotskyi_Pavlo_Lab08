@@ -1,0 +1,283 @@
+[
+  {
+    "method": "GET",
+    "url": "/health",
+    "request": null,
+    "status": 200,
+    "response": {
+      "status": "ok",
+      "lab": "08",
+      "variant": "15"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "/openapi.json",
+    "request": null,
+    "status": 200,
+    "response": {
+      "title": "Scientific Experiments API | Lab 08 | Variant 15",
+      "paths": [
+        "/health",
+        "/researchers",
+        "/researchers/{researcher_id}",
+        "/researchers/{researcher_id}/experiments",
+        "/researchers/{researcher_id}/statistics",
+        "/experiments/statistics",
+        "/experiments",
+        "/experiments/batch-statistics",
+        "/experiments/{experiment_id}"
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "/researchers",
+    "request": {
+      "name": "Олена Коваль"
+    },
+    "status": 201,
+    "response": {
+      "id": 1,
+      "name": "Олена Коваль"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "/researchers",
+    "request": {
+      "name": "Ігор Мельник"
+    },
+    "status": 201,
+    "response": {
+      "id": 2,
+      "name": "Ігор Мельник"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "/experiments",
+    "request": {
+      "name": "Температура зразка",
+      "researcher_id": 1,
+      "parameter": "temperature",
+      "result": 24.8,
+      "date": "2026-10-01"
+    },
+    "status": 201,
+    "response": {
+      "id": 1,
+      "name": "Температура зразка",
+      "researcher_id": 1,
+      "researcher": "Олена Коваль",
+      "parameter": "temperature",
+      "result": 24.8,
+      "date": "2026-10-01",
+      "notes": null
+    }
+  },
+  {
+    "method": "POST",
+    "url": "/experiments",
+    "request": {
+      "name": "Калібрування",
+      "researcher_id": 1,
+      "parameter": "temperature",
+      "result": 27.2,
+      "date": "2026-10-03"
+    },
+    "status": 201,
+    "response": {
+      "id": 2,
+      "name": "Калібрування",
+      "researcher_id": 1,
+      "researcher": "Олена Коваль",
+      "parameter": "temperature",
+      "result": 27.2,
+      "date": "2026-10-03",
+      "notes": null
+    }
+  },
+  {
+    "method": "POST",
+    "url": "/experiments",
+    "request": {
+      "name": "Тиск камери",
+      "researcher_id": 2,
+      "parameter": "pressure",
+      "result": 103.5,
+      "date": "2026-10-02"
+    },
+    "status": 201,
+    "response": {
+      "id": 3,
+      "name": "Тиск камери",
+      "researcher_id": 2,
+      "researcher": "Ігор Мельник",
+      "parameter": "pressure",
+      "result": 103.5,
+      "date": "2026-10-02",
+      "notes": null
+    }
+  },
+  {
+    "method": "GET",
+    "url": "/experiments?min_result=20&max_result=30&date_order=desc",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 2,
+        "name": "Калібрування",
+        "researcher_id": 1,
+        "researcher": "Олена Коваль",
+        "parameter": "temperature",
+        "result": 27.2,
+        "date": "2026-10-03",
+        "notes": null
+      },
+      {
+        "id": 1,
+        "name": "Температура зразка",
+        "researcher_id": 1,
+        "researcher": "Олена Коваль",
+        "parameter": "temperature",
+        "result": 24.8,
+        "date": "2026-10-01",
+        "notes": null
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "url": "/experiments/statistics",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 3,
+      "average": 51.833333333333336,
+      "minimum": 24.8,
+      "maximum": 103.5
+    }
+  },
+  {
+    "method": "GET",
+    "url": "/researchers/1/experiments",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "name": "Температура зразка",
+        "researcher_id": 1,
+        "researcher": "Олена Коваль",
+        "parameter": "temperature",
+        "result": 24.8,
+        "date": "2026-10-01",
+        "notes": null
+      },
+      {
+        "id": 2,
+        "name": "Калібрування",
+        "researcher_id": 1,
+        "researcher": "Олена Коваль",
+        "parameter": "temperature",
+        "result": 27.2,
+        "date": "2026-10-03",
+        "notes": null
+      }
+    ]
+  },
+  {
+    "method": "PATCH",
+    "url": "/experiments/1",
+    "request": {
+      "result": 25.1
+    },
+    "status": 200,
+    "response": {
+      "id": 1,
+      "name": "Температура зразка",
+      "researcher_id": 1,
+      "researcher": "Олена Коваль",
+      "parameter": "temperature",
+      "result": 25.1,
+      "date": "2026-10-01",
+      "notes": null
+    }
+  },
+  {
+    "method": "POST",
+    "url": "/experiments/batch-statistics",
+    "request": {
+      "researcher_ids": [
+        1,
+        2
+      ],
+      "concurrency": 2
+    },
+    "status": 200,
+    "response": [
+      {
+        "count": 2,
+        "average": 26.15,
+        "minimum": 25.1,
+        "maximum": 27.2,
+        "researcher_id": 1,
+        "researcher": "Олена Коваль"
+      },
+      {
+        "count": 1,
+        "average": 103.5,
+        "minimum": 103.5,
+        "maximum": 103.5,
+        "researcher_id": 2,
+        "researcher": "Ігор Мельник"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "url": "/experiments",
+    "request": {
+      "name": "Invalid",
+      "researcher_id": 1,
+      "parameter": "temperature",
+      "result": 1000000000000000.0,
+      "date": "2026-10-01"
+    },
+    "status": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "less_than_equal",
+          "loc": [
+            "body",
+            "result"
+          ],
+          "msg": "Input should be less than or equal to 1000000000000",
+          "input": 1000000000000000.0,
+          "ctx": {
+            "le": 1000000000000.0
+          }
+        }
+      ]
+    }
+  },
+  {
+    "method": "DELETE",
+    "url": "/experiments/3",
+    "request": null,
+    "status": 204,
+    "response": ""
+  },
+  {
+    "method": "GET",
+    "url": "/experiments/3",
+    "request": null,
+    "status": 404,
+    "response": {
+      "detail": "Experiment not found"
+    }
+  }
+]

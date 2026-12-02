@@ -1,0 +1,38 @@
+GET /health → 200
+  JSON response: {"status": "ok", "lab": "08", "variant": "15"}
+GET /openapi.json → 200
+  JSON response: {"title": "Scientific Experiments API | Lab 08 | Variant 15", "paths": ["/health", "/researchers", "/researchers/{researcher_id}", "/researchers/{researcher_id}/experiments", "/researchers/{researcher_id}/statistics", "/experiments/statistics", "/experiments", "/experiments/batch-statistics", "/expe
+POST /researchers → 201
+  JSON request: {"name": "Олена Коваль"}
+  JSON response: {"id": 1, "name": "Олена Коваль"}
+POST /researchers → 201
+  JSON request: {"name": "Ігор Мельник"}
+  JSON response: {"id": 2, "name": "Ігор Мельник"}
+POST /experiments → 201
+  JSON request: {"name": "Температура зразка", "researcher_id": 1, "parameter": "temperature", "result": 24.8, "date": "2026-10-01"}
+  JSON response: {"id": 1, "name": "Температура зразка", "researcher_id": 1, "researcher": "Олена Коваль", "parameter": "temperature", "result": 24.8, "date": "2026-10-01", "notes": null}
+POST /experiments → 201
+  JSON request: {"name": "Калібрування", "researcher_id": 1, "parameter": "temperature", "result": 27.2, "date": "2026-10-03"}
+  JSON response: {"id": 2, "name": "Калібрування", "researcher_id": 1, "researcher": "Олена Коваль", "parameter": "temperature", "result": 27.2, "date": "2026-10-03", "notes": null}
+POST /experiments → 201
+  JSON request: {"name": "Тиск камери", "researcher_id": 2, "parameter": "pressure", "result": 103.5, "date": "2026-10-02"}
+  JSON response: {"id": 3, "name": "Тиск камери", "researcher_id": 2, "researcher": "Ігор Мельник", "parameter": "pressure", "result": 103.5, "date": "2026-10-02", "notes": null}
+GET /experiments?min_result=20&max_result=30&date_order=desc → 200
+  JSON response: [{"id": 2, "name": "Калібрування", "researcher_id": 1, "researcher": "Олена Коваль", "parameter": "temperature", "result": 27.2, "date": "2026-10-03", "notes": null}, {"id": 1, "name": "Температура зразка", "researcher_id": 1, "researcher": "Олена Коваль", "parameter": "temperature", "result": 24.8,
+GET /experiments/statistics → 200
+  JSON response: {"count": 3, "average": 51.833333333333336, "minimum": 24.8, "maximum": 103.5}
+GET /researchers/1/experiments → 200
+  JSON response: [{"id": 1, "name": "Температура зразка", "researcher_id": 1, "researcher": "Олена Коваль", "parameter": "temperature", "result": 24.8, "date": "2026-10-01", "notes": null}, {"id": 2, "name": "Калібрування", "researcher_id": 1, "researcher": "Олена Коваль", "parameter": "temperature", "result": 27.2,
+PATCH /experiments/1 → 200
+  JSON request: {"result": 25.1}
+  JSON response: {"id": 1, "name": "Температура зразка", "researcher_id": 1, "researcher": "Олена Коваль", "parameter": "temperature", "result": 25.1, "date": "2026-10-01", "notes": null}
+POST /experiments/batch-statistics → 200
+  JSON request: {"researcher_ids": [1, 2], "concurrency": 2}
+  JSON response: [{"count": 2, "average": 26.15, "minimum": 25.1, "maximum": 27.2, "researcher_id": 1, "researcher": "Олена Коваль"}, {"count": 1, "average": 103.5, "minimum": 103.5, "maximum": 103.5, "researcher_id": 2, "researcher": "Ігор Мельник"}]
+POST /experiments → 422
+  JSON request: {"name": "Invalid", "researcher_id": 1, "parameter": "temperature", "result": 1000000000000000.0, "date": "2026-10-01"}
+  JSON response: {"detail": [{"type": "less_than_equal", "loc": ["body", "result"], "msg": "Input should be less than or equal to 1000000000000", "input": 1000000000000000.0, "ctx": {"le": 1000000000000.0}}]}
+DELETE /experiments/3 → 204
+  JSON response: ""
+GET /experiments/3 → 404
+  JSON response: {"detail": "Experiment not found"}
